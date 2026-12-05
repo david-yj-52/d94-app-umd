@@ -46,6 +46,8 @@ umd:
     require-local-alive: true
     # UMD 자체 오류 응답에만 붙이는 CORS Origin (백엔드 CORS 허용 목록과 동일하게)
     cors-origins: ${UMD_CORS_ORIGINS:}
+    # UMD 자체 401 에 붙일 WWW-Authenticate (비면 안 붙임). 원격 MCP 클라이언트가 OAuth 를 시작하는 신호 (RFC 9728)
+    www-authenticate: ${UMD_WWW_AUTHENTICATE:}
 
   local:
     consumer-concurrency: 16

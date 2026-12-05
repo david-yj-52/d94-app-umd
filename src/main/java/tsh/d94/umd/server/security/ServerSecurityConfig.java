@@ -83,9 +83,18 @@ public class ServerSecurityConfig {
 		return http.build();
 	}
 
-	/** 401 도 UMD 자체 오류 응답 형식(ApiResponse + X-Umd-Error, 허용 Origin 이면 CORS)으로 쓴다. */
+	/**
+	 * 401 도 UMD 자체 오류 응답 형식(ApiResponse + X-Umd-Error, 허용 Origin 이면 CORS)으로 쓴다.
+	 * umd.server.www-authenticate 가 있으면 모든 401 에 그대로 붙인다 (경로 분기 없음 — I1).
+	 */
 	private AuthenticationEntryPoint unauthorizedEntryPoint() {
-		return (request, response, authException) -> ProxyResponseWriter.write(request, response,
-			ProxyResponse.error(UmdErrorCode.UNAUTHORIZED, null), properties.getServer().getCorsOrigins());
+		String wwwAuthenticate = properties.getServer().getWwwAuthenticate();
+		return (request, response, authException) -> {
+			if (wwwAuthenticate != null && !wwwAuthenticate.isBlank()) {
+				response.setHeader("WWW-Authenticate", wwwAuthenticate);
+			}
+			ProxyResponseWriter.write(request, response,
+				ProxyResponse.error(UmdErrorCode.UNAUTHORIZED, null), properties.getServer().getCorsOrigins());
+		};
 	}
 }

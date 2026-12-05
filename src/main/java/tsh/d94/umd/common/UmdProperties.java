@@ -66,6 +66,12 @@ public class UmdProperties {
 		 * (정상 응답의 CORS 는 백엔드가 처리)
 		 */
 		private List<String> corsOrigins = new ArrayList<>();
+
+		/**
+		 * UMD 자체 401 에 붙일 WWW-Authenticate 값 (비면 안 붙임). 원격 MCP 클라이언트의 OAuth 탐색용
+		 * (예: Bearer resource_metadata="https://api.tongsung.site/.well-known/oauth-protected-resource")
+		 */
+		private String wwwAuthenticate = "";
 	}
 
 	@Data

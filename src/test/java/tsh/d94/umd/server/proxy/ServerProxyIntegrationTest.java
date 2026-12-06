@@ -53,6 +53,7 @@ import tsh.d94.umd.support.FakeLocalConsumer;
 	"umd.server.request-timeout=1s",
 	"umd.server.max-request-body=1KB",
 	"umd.server.cors-origins=https://ui.example.com",
+	"umd.server.www-authenticate=Bearer resource_metadata=\"https://api.example/.well-known/oauth-protected-resource\"",
 	"management.server.port=0"
 })
 class ServerProxyIntegrationTest {
@@ -311,6 +312,9 @@ class ServerProxyIntegrationTest {
 
 		assertThat(res.statusCode()).isEqualTo(401);
 		assertThat(res.headers().firstValue("X-Umd-Error")).hasValue("UMD_UNAUTHORIZED");
+		// 원격 MCP 클라이언트가 OAuth 를 시작하는 신호 (umd.server.www-authenticate)
+		assertThat(res.headers().firstValue("WWW-Authenticate"))
+			.hasValue("Bearer resource_metadata=\"https://api.example/.well-known/oauth-protected-resource\"");
 		assertThat(requestStreamSize()).isEqualTo(before);
 	}
 

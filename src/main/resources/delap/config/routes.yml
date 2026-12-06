@@ -10,3 +10,7 @@ umd:
       - id: d94-mcp
         path-prefix: /mcp
         uri: http://d94-mcp:8095
+      # 원격 MCP OAuth 탐색 메타데이터 (RFC 9728) — 루트 경로라 gateway 가 아닌 d94-mcp 로
+      - id: d94-mcp-oauth-metadata
+        path-prefix: /.well-known/oauth-protected-resource
+        uri: http://d94-mcp:8095

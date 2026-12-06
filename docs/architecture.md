@@ -165,6 +165,7 @@ tsh.d94.umd
 
 - 401/413/503 등 Redis 앞에서 거절한 요청은 Stream 에 적재되지 않는다.
 - UMD 자체 오류에 한해, 요청 Origin 이 `umd.server.cors-origins` 에 있으면 최소 CORS 헤더를 붙인다 (브라우저가 상태를 읽을 수 있게).
+- `umd.server.www-authenticate` 가 있으면 UMD 자체 401 에 `WWW-Authenticate` 로 그대로 붙인다 (경로 구분 없음). 원격 MCP 클라이언트가 이 헤더의 `resource_metadata` 로 OAuth 를 시작한다.
 
 ---
 
@@ -227,6 +228,7 @@ tsh.d94.umd
 | `umd.server.require-local-alive` | `true` | 생존 신호 없으면 즉시 503 |
 | `umd.server.public-paths` | `[]` | 무토큰 허용 경로 |
 | `umd.server.cors-origins` | `[]` | UMD 자체 오류에 붙일 CORS Origin |
+| `umd.server.www-authenticate` | `""` | UMD 자체 401 에 붙일 `WWW-Authenticate` (비면 안 붙임) |
 | `umd.local.routes` | `[]` | `{id, path-prefix, uri}` 최장 일치 |
 | `umd.local.consumer-concurrency` | `16` | 동시 처리 상한 |
 | `umd.local.max-response-body` | `5MB` | 초과 시 502 |

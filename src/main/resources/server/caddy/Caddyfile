@@ -1,5 +1,9 @@
 # AP-01 TLS 종단. 인증서는 Caddy 가 Lets Encrypt 로 자동 발급·갱신 (OCI ingress 80/443 필요)
 api.tongsung.site {
+	# 외부 AI OAuth 2.1: 표준 경로(루트)를 d94-query context-path(/tsh) 로. UMD·gateway 는 경로를 바꾸지 않는다
+	# (/.well-known/oauth-protected-resource 는 d94-mcp 가 루트에서 서빙하므로 그대로)
+	rewrite /oauth/* /tsh{uri}
+	rewrite /.well-known/oauth-authorization-server /tsh{uri}
 	# UMD server (d94-shared 네트워크). 경로·헤더 그대로 전달, X-Forwarded-* 추가
 	reverse_proxy d94-umd-server:8081
 }
